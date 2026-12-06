@@ -123,7 +123,7 @@ def test_generated_source_reference_remains_derived_non_authoritative_ci_output(
     assert "Generated source reference" in workflow
     assert "continue-on-error: true" in workflow
     assert "lunarmodules/ldoc@v1.5.0" in workflow
-    assert "actions/upload-artifact@v4" in workflow
+    assert "actions/upload-artifact@v6" in workflow
     assert "outtamyway-source-reference" in workflow
     assert "tools/source_reference.py prepare" in workflow
     assert "tools/source_reference.py verify" in workflow

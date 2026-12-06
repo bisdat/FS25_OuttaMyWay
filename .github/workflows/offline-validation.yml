@@ -14,6 +14,9 @@ concurrency:
   group: offline-validation-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
 jobs:
   structural:
     name: Structural contracts
@@ -176,7 +179,7 @@ jobs:
 
       - name: Publish generated source reference
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: outtamyway-source-reference
           path: |
